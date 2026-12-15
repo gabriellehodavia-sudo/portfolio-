@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hodavia Mouloungui - Développeuse Web & Mobile</title>
+    <meta name="description" content="Portfolio de Hodavia Mouloungui, développeuse junior web et mobile à Dakar : PHP, JavaScript, React, Flutter, Supabase.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0e1f2e;
+            --ink-soft: #1b3347;
+            --teal: #138d85;
+            --teal-light: #4cc9bd;
+            --sun: #f4b942;
+            --mist: #eef4f3;
+            --white: #ffffff;
+            --text: #24323f;
+            --muted: #5d6c78;
+            --wa: #1faa59;
+            --radius: 14px;
+            --ease: cubic-bezier(.2, .7, .2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+        body {
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--mist);
+        }
+
+        h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif; line-height: 1.15; }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--sun);
+            outline-offset: 3px;
+        }
+
+        .container { width: 92%; max-width: 1120px; margin: 0 auto; }
+
+        /* ---------- Hero ---------- */
+        header {
+            background: var(--ink);
+            color: var(--white);
+            padding: 5rem 0 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            width: 520px; height: 520px;
+            right: -140px; top: -180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(19, 141, 133, .55), transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+        }
+
+        .hero-hello { color: var(--teal-light); font-weight: 600; margin-bottom: .6rem; }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .hero-role {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(1.3rem, 3vw, 1.9rem);
+            margin: .8rem 0 1.2rem;
+            min-height: 2.4rem;
+            color: var(--sun);
+            font-weight: 600;
+        }
+
+        .hero-role .caret {
+            display: inline-block;
+            width: 3px; height: 1.1em;
+            background: var(--sun);
+            margin-left: 4px;
+            vertical-align: -.15em;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero-lead { max-width: 52ch; color: #c5d3dd; margin-bottom: 1.8rem; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .85rem 1.5rem;
+            border-radius: 999px;
+            font: 600 1rem 'DM Sans', sans-serif;
+            text-decoration: none;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform .25s var(--ease), background-color .25s, color .25s, border-color .25s;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary { background: var(--sun); color: var(--ink); }
+        .btn-primary:hover { background: #ffd070; }
+        .btn-ghost { border-color: rgba(255, 255, 255, .35); color: var(--white); }
+        .btn-ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, .08); }
+        .btn-wa { background: var(--wa); color: var(--white); }
+        .btn-wa:hover { background: #17934b; }
+
+        .hero-photo { justify-self: center; position: relative; }
+
+        .profile-img {
+            width: min(300px, 70vw);
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+            border: 5px solid var(--sun);
+            display: block;
+            animation: morph 12s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            50% { border-radius: 58% 42% 45% 55% / 55% 55% 45% 45%; }
+        }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            background: rgba(14, 31, 46, .92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        nav ul { display: flex; justify-content: center; list-style: none; gap: .3rem; }
+
+        nav a {
+            display: block;
+            color: #c5d3dd;
+            text-decoration: none;
+            padding: 1rem 1.3rem;
+            font-weight: 500;
+            position: relative;
+            transition: color .2s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 1.3rem; right: 1.3rem; bottom: .55rem;
+            height: 3px;
+            background: var(--sun);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform .3s var(--ease);
+        }
+
+        nav a:hover, nav a.active { color: var(--white); }
+        nav a.active::after { transform: scaleX(1); }
+
+        /* ---------- Sections ---------- */
+        section { padding: 5rem 0; }
+
+        section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--ink);
+            margin-bottom: 2.5rem;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 64px; height: 5px;
+            background: var(--teal);
+            border-radius: 3px;
+            margin-top: .6rem;
+        }
+
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- À propos ---------- */
+        .about-content { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+        .about-text p { margin-bottom: 1rem; font-size: 1.08rem; max-width: 60ch; }
+        .about-text .accent { border-left: 4px solid var(--sun); padding-left: 1rem; }
+
+        .skill-category { margin-bottom: 1.6rem; }
+        .skill-category h3 { font-size: 1.1rem; color: var(--ink-soft); margin-bottom: .6rem; }
+        .skill-items { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+        .skill-item {
+            background: var(--white);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            padding: .35rem 1rem;
+            border-radius: 999px;
+            font-size: .92rem;
+            font-weight: 600;
+            transition: background-color .2s, color .2s, transform .2s var(--ease);
+            cursor: default;
+        }
+
+        .skill-item:hover { background: var(--ink); color: var(--white); transform: translateY(-3px) rotate(-2deg); }
+        .skill-item.new { border-color: var(--teal); }
+        .skill-item.new:hover { background: var(--teal); border-color: var(--teal); }
+
+        /* ---------- Projets ---------- */
+        .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: -1rem 0 2rem; }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--ink);
+            color: var(--ink);
+            padding: .45rem 1.2rem;
+            border-radius: 999px;
+            font: 600 .95rem 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background-color .2s, color .2s;
+        }
+
+        .filter-btn:hover { background: rgba(14, 31, 46, .08); }
+        .filter-btn.active { background: var(--ink); color: var(--white); }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 0 var(--ink);
+            border: 2px solid var(--ink);
+            transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+        }
+
+        .project-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--teal); }
+        .project-card.hidden { display: none; }
+
+        .project-carousel { position: relative; height: 220px; overflow: hidden; background: var(--ink); }
+        .carousel-container { display: flex; height: 100%; transition: transform .5s var(--ease); }
+        .carousel-slide { min-width: 100%; height: 100%; }
+        .project-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .carousel-nav {
+            position: absolute;
+            bottom: 10px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 10px; height: 10px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .55);
+            cursor: pointer;
+            transition: width .3s var(--ease), background-color .3s;
+        }
+
+        .carousel-dot.active { background: var(--sun); width: 24px; }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px; height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(14, 31, 46, .75);
+            color: var(--white);
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity .25s, background-color .25s;
+        }
+
+        .project-carousel:hover .carousel-arrow, .carousel-arrow:focus-visible { opacity: 1; }
+        .carousel-arrow:hover { background: var(--ink); }
+        .carousel-arrow.prev { left: 10px; }
+        .carousel-arrow.next { right: 10px; }
+
+        .project-info { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-info h3 { font-size: 1.25rem; color: var(--ink); margin-bottom: .5rem; }
+        .project-info p { color: var(--muted); }
+        .project-tech { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 1.4rem; }
+
+        .tech-tag {
+            background: rgba(19, 141, 133, .12);
+            color: #0b6962;
+            padding: .2rem .75rem;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 600;
+        }
+
+        .demo-btn {
+            margin-top: auto;
+            align-self: flex-start;
+            background: var(--ink);
+            color: var(--white);
+            padding: .6rem 1.2rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: background-color .2s, transform .25s var(--ease);
+        }
+
+        .demo-btn:hover { background: var(--teal); transform: translateX(4px); }
+
+        /* ---------- Contact ---------- */
+        #contact { background: var(--ink); color: var(--white); }
+        #contact h2 { color: var(--white); }
+        #contact h2::after { background: var(--sun); }
+
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .contact-details { list-style: none; }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: .85rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+            word-break: break-word;
+        }
+
+        .contact-details a { color: var(--white); text-decoration: none; transition: color .2s; }
+        .contact-details a:hover { color: var(--sun); }
+        .contact-details .ico { font-size: 1.3rem; width: 28px; text-align: center; }
+
+        .wa-card {
+            background: var(--ink-soft);
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            border: 2px solid rgba(255, 255, 255, .1);
+        }
+
+        .wa-card h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+        .wa-card p { color: #c5d3dd; margin-bottom: 1.5rem; }
+                .btn-wa { font-size: 1.05rem; padding: 1rem 1.8rem; }
+
+        footer { background: #08141f; color: #8ea1b0; text-align: center; padding: 1.8rem 0; font-size: .92rem; }
+
+        .to-top {
+            position: fixed;
+            right: 1.2rem; bottom: 1.2rem;
+            width: 46px; height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: var(--sun);
+            color: var(--ink);
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity .3s, transform .3s var(--ease);
+            z-index: 90;
+        }
+
+        .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 820px) {
+            .hero, .about-content, .contact-content { grid-template-columns: 1fr; }
+            .hero-photo { order: -1; }
+            header { padding: 3rem 0; }
+            nav ul { overflow-x: auto; justify-content: flex-start; }
+            nav a { padding: .9rem 1rem; white-space: nowrap; }
+            nav a::after { left: 1rem; right: 1rem; }
+            section { padding: 3.5rem 0; }
+            .carousel-arrow { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <header>
+        <div class="container hero">
+            <div class="hero-text">
+                <p class="hero-hello">Bonjour, je suis</p>
+                <h1>Hodavia Mouloungui</h1>
+                <p class="hero-role" aria-label="Développeuse Web & Mobile"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+                <p class="hero-lead">Développeuse junior en génie logiciel, je conçois des applications web et mobiles, de l'interface à la base de données. Basée à Dakar.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                    <a href="https://wa.me/221781390727?text=Bonjour%20Hodavia%2C%20j%27ai%20vu%20votre%20portfolio." target="_blank" rel="noopener" class="btn btn-ghost">Discuter sur WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="HDV_Profile.jpg" alt="Hodavia Mouloungui" class="profile-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav aria-label="Navigation principale">
+        <ul>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- À propos -->
+    <section id="about">
+        <div class="container">
+            <h2 class="reveal">À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <p class="accent">Développeuse junior en génie logiciel, je crée des applications et des solutions logicielles qui répondent à de vrais besoins, et je cherche à mettre mes compétences techniques au service d'une équipe pour continuer à progresser.</p>
+                    <p>Le développement web et le développement mobile sont mes domaines de prédilection.</p>
+                </div>
+                <div class="skills reveal">
+                    <div class="skill-category">
+                        <h3>Langages de programmation</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Java</span>
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">C</span>
+                            <span class="skill-item">C#</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Développement web et mobile</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">HTML</span>
+                            <span class="skill-item">CSS</span>
+                            <span class="skill-item">JavaScript</span>
+                            <span class="skill-item new">React</span>
+                            <span class="skill-item">PHP</span>
+                            <span class="skill-item">Flutter</span>
+                            <span class="skill-item">Dart</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Bases de données</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">MySQL</span>
+                            <span class="skill-item">Oracle</span>
+                            <span class="skill-item">SQL</span>
+                            <span class="skill-item">Firestore</span>
+                            <span class="skill-item new">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="reveal">Mes projets</h2>
+            <div class="filters reveal" role="group" aria-label="Filtrer les projets">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="reveal">Contact</h2>
+            <div class="contact-content">
+                <ul class="contact-details reveal">
+                    <li><span class="ico">📱</span><a href="tel:+221781390727">+221 781390727</a></li>
+                    <li><span class="ico">📍</span><span>Mermoz 2ème porte, Dakar</span></li>
+                    <li><span class="ico">📧</span><a href="mailto:hodavianmouloungui@gmail.com">hodavianmouloungui@gmail.com</a></li>
+                    <li><span class="ico">📧</span><a href="mailto:moulounguihodavia@yahoo.com">moulounguihodavia@yahoo.com</a></li>
+                </ul>
+                <div class="wa-card reveal">
+                    <h3>Parlons de votre projet</h3>
+                    <p>Le plus rapide pour me joindre : un message WhatsApp, je réponds dès que possible.</p>
+                    <a class="btn btn-wa" href="https://wa.me/221781390727?text=Bonjour%20Hodavia%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20vous%20contacter." target="_blank" rel="noopener">
+                        <span aria-hidden="true">💬</span>
+                        Écrire sur WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Hodavia Mouloungui. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+    <script>
+        // ---------- Données des projets ----------
+        const projects = [
+            {
+                type: 'web',
+                title: "Système de Gestion d'Inventaire et de Stock",
+                desc: "Application web complète pour la gestion des stocks et des inventaires.",
+                folder: 'inventaire', prefix: 'inv', count: 4,
+                tech: ['PHP', 'JavaScript', 'CSS', 'MySQL'],
+                demo: 'https://vimeo.com/1118353045'
+            },
+            {
+                type: 'web',
+                title: 'Plateforme E-commerce',
+                desc: "Site e-commerce avec panier d'achat et système de paiement.",
+                folder: 'ecommerce', prefix: 'ecom', count: 4,
+                tech: ['PHP', 'JavaScript', 'CSS', 'MySQL'],
+                demo: 'https://vimeo.com/1118353839'
+            },
+            {
+                type: 'mobile',
+                title: 'Application Mobile Educative (EduShare)',
+                desc: 'Solution de révision pour les élèves et étudiants.',
+                folder: 'edushare', prefix: 'edu', count: 4,
+                tech: ['Flutter', 'Dart', 'SQLite', 'Firestore'],
+                demo: 'https://vimeo.com/1137624213?fl=ip&fe=ec'
+            },
+            {
+                type: 'mobile',
+                title: 'Marketplace Local (Nearbay)',
+                desc: 'Solution numérique pour les PME.',
+                folder: 'nearbay', prefix: 'near', count: 4,
+                tech: ['Flutter', 'Dart', 'SQLite', 'Firestore'],
+                demo: 'https://vimeo.com/1137643029?fl=tl&fe=ec'
+            },
+            {
+                type: 'web',
+                title: 'Calio — SaaS de Réservation pour Salons',
+                desc: "Plateforme multi-tenant de réservation en ligne pour salons de coiffure et instituts de beauté : vitrine publique, agenda temps réel, gestion des clients, services, employés, galerie, avis et paiements.",
+                folder: 'calio', prefix: 'calio', count: 4,
+                tech: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+                demo: 'https://vimeo.com/1255254019?fl=tl&fe=ec'
+            },
+            {
+                type: 'web',
+                title: 'Kira — ERP SaaS pour PME Africaines',
+                desc: "ERP multi-tenant complet pour PME d'Afrique francophone : point de vente, stock, ventes, factures, clients, fournisseurs, dépenses, caisse, RH (présences, congés, paie, objectifs, KPI), achats, abonnements SaaS et notifications multi-canal (in-app, email, SMS) avec Mobile Money natif.",
+                folder: 'kira', prefix: 'kira', count: 4,
+                tech: ['NestJS', 'Prisma', 'SQLite', 'React', 'TypeScript', 'Tailwind CSS', 'React Query', 'Zustand'],
+                demo: 'https://vimeo.com/1255268422?fl=tl&fe=ec'
+            }
+        ];
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const grid = document.getElementById('projectsGrid');
+
+        // ---------- Construction des cartes ----------
+        projects.forEach(p => {
+            const slides = Array.from({ length: p.count }, (_, i) =>
+                `<div class="carousel-slide"><img src="${p.folder}/${p.prefix}${i + 1}.png" alt="${p.title} - Écran ${i + 1}" class="project-img" loading="lazy"></div>`
+            ).join('');
+            const dots = Array.from({ length: p.count }, (_, i) =>
+                `<button class="carousel-dot${i === 0 ? ' active' : ''}" aria-label="Écran ${i + 1}"></button>`
+            ).join('');
+            const card = document.createElement('div');
+            card.className = 'project-card reveal';
+            card.dataset.type = p.type;
+            card.innerHTML = `
+                <div class="project-carousel">
+                    <div class="carousel-container">${slides}</div>
+                    <button class="carousel-arrow prev" aria-label="Écran précédent">‹</button>
+                    <button class="carousel-arrow next" aria-label="Écran suivant">›</button>
+                    <div class="carousel-nav">${dots}</div>
+                </div>
+                <div class="project-info">
+                    <h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+                    <div class="project-tech">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
+                    <a href="${p.demo}" target="_blank" rel="noopener" class="demo-btn">Voir la démo</a>
+                </div>`;
+            grid.appendChild(card);
+            initCarousel(card.querySelector('.project-carousel'), p.count, projects.indexOf(p));
+        });
+
+        // ---------- Carrousel ----------
+        function initCarousel(el, total, index) {
+            const container = el.querySelector('.carousel-container');
+            const dots = el.querySelectorAll('.carousel-dot');
+            let current = 0, timer = null;
+
+            const show = i => {
+                current = (i + total) % total;
+                container.style.transform = `translateX(${-current * 100}%)`;
+                dots.forEach((d, k) => d.classList.toggle('active', k === current));
+            };
+            const start = () => {
+                if (reduceMotion) return;
+                stop();
+                timer = setInterval(() => show(current + 1), 4000 + index * 800);
+            };
+            const stop = () => clearInterval(timer);
+
+            el.querySelector('.prev').addEventListener('click', () => show(current - 1));
+            el.querySelector('.next').addEventListener('click', () => show(current + 1));
+            dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+            el.addEventListener('mouseenter', stop);
+            el.addEventListener('mouseleave', start);
+            el.addEventListener('focusin', stop);
+            el.addEventListener('focusout', start);
+
+            // Balayage au doigt sur mobile
+            let startX = null;
+            el.addEventListener('touchstart', e => { startX = e.touches[0].clientX; stop(); }, { passive: true });
+            el.addEventListener('touchend', e => {
+                if (startX !== null) {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+                }
+                startX = null;
+                start();
+            });
+
+            start();
+        }
+
+        // ---------- Filtres de projets ----------
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+                const f = btn.dataset.filter;
+                document.querySelectorAll('.project-card').forEach(c => {
+                    c.classList.toggle('hidden', f !== 'all' && c.dataset.type !== f);
+                });
+            });
+        });
+
+        // ---------- Effet machine à écrire ----------
+        (function typeRoles() {
+            const out = document.getElementById('typed');
+            const roles = ['Développeuse Web', 'Développeuse Mobile', 'Développeuse Web & Mobile'];
+            if (reduceMotion) { out.textContent = roles[2]; return; }
+            let r = 0, c = 0, deleting = false;
+            (function tick() {
+                const word = roles[r];
+                c += deleting ? -1 : 1;
+                out.textContent = word.slice(0, c);
+                let delay = deleting ? 40 : 85;
+                if (!deleting && c === word.length) {
+                    if (r === roles.length - 1) return; // s'arrête sur le titre final
+                    deleting = true; delay = 1400;
+                } else if (deleting && c === 0) {
+                    deleting = false; r++; delay = 300;
+                }
+                setTimeout(tick, delay);
+            })();
+        })();
+
+        // ---------- Apparition au scroll ----------
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ---------- Lien actif dans la navigation ----------
+        const navLinks = document.querySelectorAll('nav a');
+        const navObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+
+        // ---------- Bouton retour en haut + année ----------
+        const toTop = document.getElementById('toTop');
+        window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 600), { passive: true });
+        toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
