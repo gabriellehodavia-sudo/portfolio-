@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hodavia Mouloungui - Développeuse Web & Mobile</title>
-    <meta name="description" content="Portfolio de Hodavia Mouloungui, développeuse junior web et mobile à Libreville : PHP, JavaScript, React, Flutter, Supabase.">
+    <meta name="description" content="Portfolio de Hodavia Mouloungui, développeuse junior web et mobile à Libreville (Gabon) : React, Next.js, PHP, Flutter, NestJS, Supabase.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -358,8 +358,11 @@
         .wa-card h3 { font-size: 1.5rem; margin-bottom: .6rem; }
         .wa-card p { color: #c5d3dd; margin-bottom: 1.5rem; }
         .btn-wa { font-size: 1.05rem; padding: 1rem 1.8rem; }
+        .wa-card .btn-ghost { margin-top: .8rem; }
 
         footer { background: #08141f; color: #8ea1b0; text-align: center; padding: 1.8rem 0; font-size: .92rem; }
+        footer a { color: var(--teal-light); text-decoration: none; }
+        footer a:hover { color: var(--sun); }
 
         .to-top {
             position: fixed;
@@ -408,9 +411,10 @@
                 <p class="hero-hello">Bonjour, je suis</p>
                 <h1>Hodavia Mouloungui</h1>
                 <p class="hero-role" aria-label="Développeuse Web & Mobile"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
-                <p class="hero-lead">Développeuse junior en génie logiciel, je conçois des applications web et mobiles, de l'interface à la base de données. Basée à Libreville.</p>
+                <p class="hero-lead">Développeuse junior en génie logiciel, je conçois des applications web et mobiles, de l'interface à la base de données. Basée à Libreville (Gabon).</p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                    <a href="CV_Hodavia_Mouloungui.pdf" download class="btn btn-ghost">📄 Télécharger mon CV</a>
                     <a href="https://wa.me/241077162775?text=Bonjour%20Hodavia%2C%20j%27ai%20vu%20votre%20portfolio." target="_blank" rel="noopener" class="btn btn-ghost">Discuter sur WhatsApp</a>
                 </div>
             </div>
@@ -446,6 +450,7 @@
                             <span class="skill-item">Python</span>
                             <span class="skill-item">C</span>
                             <span class="skill-item">C#</span>
+                            <span class="skill-item new">TypeScript</span>
                         </div>
                     </div>
                     <div class="skill-category">
@@ -455,9 +460,18 @@
                             <span class="skill-item">CSS</span>
                             <span class="skill-item">JavaScript</span>
                             <span class="skill-item new">React</span>
+                            <span class="skill-item new">Next.js</span>
+                            <span class="skill-item new">Tailwind CSS</span>
                             <span class="skill-item">PHP</span>
                             <span class="skill-item">Flutter</span>
                             <span class="skill-item">Dart</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="skill-items">
+                            <span class="skill-item new">NestJS</span>
+                            <span class="skill-item new">Prisma</span>
                         </div>
                     </div>
                     <div class="skill-category">
@@ -468,6 +482,13 @@
                             <span class="skill-item">SQL</span>
                             <span class="skill-item">Firestore</span>
                             <span class="skill-item new">Supabase</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Méthodologies</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Agile (Scrum)</span>
+                            <span class="skill-item">Merise</span>
                         </div>
                     </div>
                 </div>
@@ -495,8 +516,9 @@
             <div class="contact-content">
                 <ul class="contact-details reveal">
                     <li><span class="ico">📱</span><a href="tel:+241077162775">+241 077162775</a></li>
-                    <li><span class="ico">📍</span><span>Okala, Libreville</span></li>
+                    <li><span class="ico">📍</span><span>Okala, Libreville (Gabon)</span></li>
                     <li><span class="ico">📧</span><a href="mailto:gabriellehodavia@gmail.com">gabriellehodavia@gmail.com</a></li>
+                    <li><span class="ico">🌐</span><a href="https://gabriellehodavia-sudo.github.io/portfolio-/" target="_blank" rel="noopener">gabriellehodavia-sudo.github.io/portfolio-/</a></li>
                 </ul>
                 <div class="wa-card reveal">
                     <h3>Parlons de votre projet</h3>
@@ -505,6 +527,7 @@
                         <span aria-hidden="true">💬</span>
                         Écrire sur WhatsApp
                     </a>
+                    <a class="btn btn-ghost" href="CV_Hodavia_Mouloungui.pdf" download>📄 Télécharger mon CV</a>
                 </div>
             </div>
         </div>
@@ -512,7 +535,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; <span id="year">2026</span> Hodavia Mouloungui. Tous droits réservés.</p>
+            <p>&copy; <span id="year">2026</span> Hodavia Mouloungui. Tous droits réservés. · <a href="CV_Hodavia_Mouloungui.pdf" download>Télécharger mon CV</a></p>
         </div>
     </footer>
 
