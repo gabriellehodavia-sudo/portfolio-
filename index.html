@@ -258,6 +258,7 @@
         .carousel-container { display: flex; height: 100%; transition: transform .5s var(--ease); }
         .carousel-slide { min-width: 100%; height: 100%; }
         .project-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .project-img.contain { object-fit: contain; background: #f5f8f5; }
 
         .carousel-nav {
             position: absolute;
@@ -518,6 +519,7 @@
                     <li><span class="ico">📱</span><a href="tel:+241077162775">+241 077162775</a></li>
                     <li><span class="ico">📍</span><span>Okala, Libreville (Gabon)</span></li>
                     <li><span class="ico">📧</span><a href="mailto:gabriellehodavia@gmail.com">gabriellehodavia@gmail.com</a></li>
+                    <li><span class="ico">🌐</span><a href="https://gabriellehodavia-sudo.github.io/portfolio-/" target="_blank" rel="noopener">gabriellehodavia-sudo.github.io/portfolio-/</a></li>
                 </ul>
                 <div class="wa-card reveal">
                     <h3>Parlons de votre projet</h3>
@@ -590,6 +592,22 @@
                 folder: 'kira', prefix: 'kira', count: 4,
                 tech: ['NestJS', 'Prisma', 'SQLite', 'React', 'TypeScript', 'Tailwind CSS', 'React Query', 'Zustand'],
                 demo: 'https://vimeo.com/1255268422?fl=tl&fe=ec'
+            },
+            {
+                type: 'mobile',
+                title: 'NestMate — Budget Collectif du Foyer',
+                desc: "Application pour colocataires et familles : dépenses partagées, calcul de qui doit combien à qui, charges récurrentes (loyer, Senelec, eau, Wi-Fi), listes de courses collaboratives et remboursements confirmés par le bénéficiaire.",
+                folder: 'nestmate', prefix: 'nest', count: 4, fit: 'contain',
+                tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'SQLite'],
+                demo: 'https://vimeo.com/1258312842?fl=tl&fe=ec'
+            },
+            {
+                type: 'mobile',
+                title: 'Okoumé — Humeur & Habitudes',
+                desc: "Grandis à ton rythme : application pour suivre ses habitudes, noter son humeur et faire des exercices de respiration, avec un bilan hebdomadaire. Pensée pour fonctionner hors ligne, puis se synchroniser.",
+                folder: 'okoume', prefix: 'okou', count: 4, fit: 'contain',
+                tech: ['Flutter', 'Dart', 'SQLite', 'Firestore', 'Firebase Auth'],
+                demo: 'https://vimeo.com/1258312842?fl=tl&fe=ec'
             }
         ];
 
@@ -599,7 +617,7 @@
         // ---------- Construction des cartes ----------
         projects.forEach(p => {
             const slides = Array.from({ length: p.count }, (_, i) =>
-                `<div class="carousel-slide"><img src="${p.folder}/${p.prefix}${i + 1}.png" alt="${p.title} - Écran ${i + 1}" class="project-img" loading="lazy"></div>`
+                `<div class="carousel-slide"><img src="${p.folder}/${p.prefix}${i + 1}.png" alt="${p.title} - Écran ${i + 1}" class="project-img${p.fit === 'contain' ? ' contain' : ''}" loading="lazy"></div>`
             ).join('');
             const dots = Array.from({ length: p.count }, (_, i) =>
                 `<button class="carousel-dot${i === 0 ? ' active' : ''}" aria-label="Écran ${i + 1}"></button>`
@@ -618,7 +636,7 @@
                     <h3>${p.title}</h3>
                     <p>${p.desc}</p>
                     <div class="project-tech">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
-                    <a href="${p.demo}" target="_blank" rel="noopener" class="demo-btn">Voir la démo</a>
+                    <a href="${p.demo}" target="_blank" rel="noopener" class="demo-btn">${p.demoLabel || 'Voir la démo'}</a>
                 </div>`;
             grid.appendChild(card);
             initCarousel(card.querySelector('.project-carousel'), p.count, projects.indexOf(p));
